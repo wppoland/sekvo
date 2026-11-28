@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sekvo - Follow-Up Emails for WooCommerce 1.1.2\n"
+"Project-Id-Version: Sekvo - Follow-Up Emails for WooCommerce 1.1.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sekvo\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-05T11:15:19+00:00\n"
+"POT-Creation-Date: 2026-11-28T19:39:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sekvo\n"
@@ -89,176 +89,177 @@ msgstr ""
 msgid "What %s adds"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:50
-msgid "Sekvo: follow-up emails"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:54
+#: src/Admin/SettingsPage.php:64
 msgid "Follow-ups"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:63
+msgid "Sekvo: follow-up emails"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:152
 msgid "Active"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:141
+#: src/Admin/SettingsPage.php:154
 msgid "No emails enabled"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:150
+#: src/Admin/SettingsPage.php:163
 msgid "Automated post-purchase emails"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:164
 msgid "Each enabled email is sent once per order, a set number of days after the order reaches the chosen status. A daily background task finds due orders and sends them. The order is marked before the email is handed over, so a run that dies halfway through cannot quietly send it again every day."
 msgstr ""
 
 #. translators: %1$s: date of the cut-off before which orders are never followed up. %2$s: maximum emails per type per run.
-#: src/Admin/SettingsPage.php:157
+#: src/Admin/SettingsPage.php:170
 #, php-format
 msgid "No order placed before %1$s is ever followed up, so the customers who ordered before then were not mailed. That date is as far back as the sender reaches, not a promise about every order after it. Each daily run sends at most %2$s emails per type, oldest orders first."
 msgstr ""
 
 #. translators: %s: maximum emails per type per run.
-#: src/Admin/SettingsPage.php:164
+#: src/Admin/SettingsPage.php:177
 #, php-format
 msgid "No order placed before this plugin started running here is ever followed up, so the customers who ordered before then were not mailed. That moment is as far back as the sender reaches, not a promise about every order after it. Each daily run sends at most %s emails per type, oldest orders first."
 msgstr ""
 
 #. translators: %s: date the plugin was last switched back on.
-#: src/Admin/SettingsPage.php:173
+#: src/Admin/SettingsPage.php:186
 #, php-format
 msgid "The plugin was last switched back on %s, and from that moment each email reaches back by its own delay and no further, so orders that passed their delay while it was off are left alone as well."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:186
+#: src/Admin/SettingsPage.php:199
 msgid "Sender"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:187
+#: src/Admin/SettingsPage.php:200
 msgid "Who follow-up emails appear to come from. Leave blank to use your store name and admin email."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:192
+#: src/Admin/SettingsPage.php:205
 msgid "From name"
 msgstr ""
 
 #. translators: %s: the store name used as the fall-back sender.
-#: src/Admin/SettingsPage.php:202
+#: src/Admin/SettingsPage.php:215
 #, php-format
 msgid "Shown as the sender in the customer inbox. Left blank, emails come from %s."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:209
+#: src/Admin/SettingsPage.php:222
 msgid "From email"
 msgstr ""
 
-#. translators: %s: the admin email used as the fall-back sender address.
-#: src/Admin/SettingsPage.php:219
+#. translators: %s: the WooCommerce sender address used when this field is blank.
+#: src/Admin/SettingsPage.php:232
 #, php-format
-msgid "Reply-to address for these emails. Left blank, they send from %s."
+msgid "Sender address for these emails. Left blank, they send from %s, the address in WooCommerce > Settings > Emails."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:221
+#: src/Admin/SettingsPage.php:234
 msgid "An address on your own domain delivers most reliably."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:229
+#: src/Admin/SettingsPage.php:242
 msgid "Available template tokens"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:230
+#: src/Admin/SettingsPage.php:243
 msgid "Tokens you can use in subjects and bodies:"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:249
+#: src/Admin/SettingsPage.php:262
 msgid "When off, this email is never scheduled or sent."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:253
+#: src/Admin/SettingsPage.php:266
 msgid "Send this email"
 msgstr ""
 
 #. translators: %s: order status name, e.g. Completed.
-#: src/Admin/SettingsPage.php:260
+#: src/Admin/SettingsPage.php:273
 #, php-format
 msgid "Order reaches %s"
 msgstr ""
 
 #. translators: %d: number of days.
-#: src/Admin/SettingsPage.php:262
+#: src/Admin/SettingsPage.php:275
 #, php-format
 msgid "wait %d day"
 msgid_plural "wait %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:264
+#: src/Admin/SettingsPage.php:277
 msgid "next daily run"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:268
-#: src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:281
+#: src/Admin/SettingsPage.php:287
 msgid "day"
 msgid_plural "days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/SettingsPage.php:268
+#: src/Admin/SettingsPage.php:281
 msgid "days"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:269
-#: src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:282
+#: src/Admin/SettingsPage.php:287
 msgid "soon"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:277
+#: src/Admin/SettingsPage.php:290
 msgid "Email sent"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:284
+#: src/Admin/SettingsPage.php:297
 msgid "Trigger status"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:295
+#: src/Admin/SettingsPage.php:308
 msgid "The email is scheduled once an order reaches this status."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:300
+#: src/Admin/SettingsPage.php:313
 msgid "Delay (days)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:309
+#: src/Admin/SettingsPage.php:322
 msgid "days after the order reaches the status above"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:310
+#: src/Admin/SettingsPage.php:323
 msgid "Use 0 to send on the next daily run."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:315
+#: src/Admin/SettingsPage.php:328
 msgid "Subject"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:322
+#: src/Admin/SettingsPage.php:335
 msgid "The inbox subject line. Tokens above work here too, a name in the subject lifts open rates."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:323
-#: src/Admin/SettingsPage.php:335
+#: src/Admin/SettingsPage.php:336
+#: src/Admin/SettingsPage.php:348
 msgid "Leave blank to use the wording shown in grey, which is translated into your store language."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:328
+#: src/Admin/SettingsPage.php:341
 msgid "Body"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:334
+#: src/Admin/SettingsPage.php:347
 msgid "Plain text. Tokens above are replaced when the email is sent."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:420
+#: src/Admin/SettingsPage.php:433
 msgid "Completed"
 msgstr ""
 
