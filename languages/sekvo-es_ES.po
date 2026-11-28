@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Followup - Order Follow-Up Emails for WooCommerce 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sekvo\n"
-"POT-Creation-Date: 2026-10-05T11:15:19+00:00\n"
+"POT-Creation-Date: 2026-11-28T19:39:30+00:00\n"
 "PO-Revision-Date: 2026-06-17T15:07:34+00:00\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Spanish <es@li.org>\n"
@@ -96,32 +96,32 @@ msgstr "una licencia, todas las funciones PRO"
 msgid "What %s adds"
 msgstr "Lo que añade %s"
 
-#: src/Admin/SettingsPage.php:50
-msgid "Sekvo: follow-up emails"
-msgstr "Sekvo: correos electrónicos de seguimiento"
-
-#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:54 src/Admin/SettingsPage.php:64
 msgid "Follow-ups"
 msgstr "Seguimientos"
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:63
+msgid "Sekvo: follow-up emails"
+msgstr "Sekvo: correos electrónicos de seguimiento"
+
+#: src/Admin/SettingsPage.php:152
 msgid "Active"
 msgstr "Activo"
 
-#: src/Admin/SettingsPage.php:141
+#: src/Admin/SettingsPage.php:154
 msgid "No emails enabled"
 msgstr "No hay correos electrónicos habilitados"
 
-#: src/Admin/SettingsPage.php:150
+#: src/Admin/SettingsPage.php:163
 msgid "Automated post-purchase emails"
 msgstr "Correos electrónicos automatizados posteriores a la compra"
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:164
 msgid ""
 "Each enabled email is sent once per order, a set number of days after the "
-"order reaches the chosen status. A daily background task finds due orders and"
-" sends them. The order is marked before the email is handed over, so a run "
-"that dies halfway through cannot quietly send it again every day."
+"order reaches the chosen status. A daily background task finds due orders "
+"and sends them. The order is marked before the email is handed over, so a "
+"run that dies halfway through cannot quietly send it again every day."
 msgstr ""
 "Cada correo electrónico habilitado se envía una vez por pedido, un número "
 "fijo de días después de que el pedido alcance el estado elegido. Una tarea "
@@ -129,15 +129,14 @@ msgstr ""
 "pedido se marca antes de entregar el correo, así que una ejecución "
 "interrumpida a mitad no puede volver a enviarlo en silencio cada día."
 
-#. translators: %1$s: date of the cut-off before which orders are never
-#. followed up. %2$s: maximum emails per type per run.
-#: src/Admin/SettingsPage.php:157
+#. translators: %1$s: date of the cut-off before which orders are never followed up. %2$s: maximum emails per type per run.
+#: src/Admin/SettingsPage.php:170
 #, php-format
 msgid ""
-"No order placed before %1$s is ever followed up, so the customers who ordered"
-" before then were not mailed. That date is as far back as the sender reaches,"
-" not a promise about every order after it. Each daily run sends at most %2$s "
-"emails per type, oldest orders first."
+"No order placed before %1$s is ever followed up, so the customers who "
+"ordered before then were not mailed. That date is as far back as the sender "
+"reaches, not a promise about every order after it. Each daily run sends at "
+"most %2$s emails per type, oldest orders first."
 msgstr ""
 "Ningún pedido realizado antes de %1$s recibe seguimiento, así que los "
 "clientes que compraron antes no recibieron correo. Esa fecha es lo más atrás "
@@ -146,7 +145,7 @@ msgstr ""
 "pedidos más antiguos."
 
 #. translators: %s: maximum emails per type per run.
-#: src/Admin/SettingsPage.php:164
+#: src/Admin/SettingsPage.php:177
 #, php-format
 msgid ""
 "No order placed before this plugin started running here is ever followed up, "
@@ -157,26 +156,26 @@ msgstr ""
 "Ningún pedido realizado antes de que este plugin empezara a funcionar aquí "
 "recibe seguimiento, así que los clientes que compraron antes no recibieron "
 "correo. Ese momento es lo más atrás que llega el envío, no una promesa sobre "
-"cada pedido posterior. Cada ejecución diaria envía como máximo %s correos por"
-" tipo, empezando por los pedidos más antiguos."
+"cada pedido posterior. Cada ejecución diaria envía como máximo %s correos "
+"por tipo, empezando por los pedidos más antiguos."
 
 #. translators: %s: date the plugin was last switched back on.
-#: src/Admin/SettingsPage.php:173
+#: src/Admin/SettingsPage.php:186
 #, php-format
 msgid ""
 "The plugin was last switched back on %s, and from that moment each email "
 "reaches back by its own delay and no further, so orders that passed their "
 "delay while it was off are left alone as well."
 msgstr ""
-"El plugin se volvió a activar por última vez el %s y, desde ese momento, cada"
-" correo solo retrocede hasta su propio retraso, así que los pedidos cuyo "
+"El plugin se volvió a activar por última vez el %s y, desde ese momento, "
+"cada correo solo retrocede hasta su propio retraso, así que los pedidos cuyo "
 "retraso venció mientras estaba desactivado también se omiten."
 
-#: src/Admin/SettingsPage.php:186
+#: src/Admin/SettingsPage.php:199
 msgid "Sender"
 msgstr "Remitente"
 
-#: src/Admin/SettingsPage.php:187
+#: src/Admin/SettingsPage.php:200
 msgid ""
 "Who follow-up emails appear to come from. Leave blank to use your store name "
 "and admin email."
@@ -185,116 +184,116 @@ msgstr ""
 "blanco para usar el nombre de su tienda y el correo electrónico del "
 "administrador."
 
-#: src/Admin/SettingsPage.php:192
+#: src/Admin/SettingsPage.php:205
 msgid "From name"
 msgstr "Del nombre"
 
 #. translators: %s: the store name used as the fall-back sender.
-#: src/Admin/SettingsPage.php:202
+#: src/Admin/SettingsPage.php:215
 #, php-format
 msgid ""
 "Shown as the sender in the customer inbox. Left blank, emails come from %s."
 msgstr ""
-"Se muestra como remitente en la bandeja de entrada del cliente. Si se deja en"
-" blanco, los correos electrónicos provienen de %s."
+"Se muestra como remitente en la bandeja de entrada del cliente. Si se deja "
+"en blanco, los correos electrónicos provienen de %s."
 
-#: src/Admin/SettingsPage.php:209
+#: src/Admin/SettingsPage.php:222
 msgid "From email"
 msgstr "Desde correo electrónico"
 
-#. translators: %s: the admin email used as the fall-back sender address.
-#: src/Admin/SettingsPage.php:219
+#. translators: %s: the WooCommerce sender address used when this field is blank.
+#: src/Admin/SettingsPage.php:232
 #, php-format
-msgid "Reply-to address for these emails. Left blank, they send from %s."
+msgid ""
+"Sender address for these emails. Left blank, they send from %s, the address "
+"in WooCommerce > Settings > Emails."
 msgstr ""
-"Dirección de respuesta para estos correos electrónicos. Si se deja en blanco,"
-" envían desde %s."
 
-#: src/Admin/SettingsPage.php:221
+#: src/Admin/SettingsPage.php:234
 msgid "An address on your own domain delivers most reliably."
 msgstr ""
 "Una dirección en su propio dominio ofrece resultados de manera más confiable."
 
-#: src/Admin/SettingsPage.php:229
+#: src/Admin/SettingsPage.php:242
 msgid "Available template tokens"
 msgstr "Tokens de plantilla disponibles"
 
-#: src/Admin/SettingsPage.php:230
+#: src/Admin/SettingsPage.php:243
 msgid "Tokens you can use in subjects and bodies:"
 msgstr "Tokens que puedes usar en asuntos y cuerpos:"
 
-#: src/Admin/SettingsPage.php:249
+#: src/Admin/SettingsPage.php:262
 msgid "When off, this email is never scheduled or sent."
 msgstr ""
 "Cuando está desactivado, este correo electrónico nunca se programa ni se "
 "envía."
 
-#: src/Admin/SettingsPage.php:253
+#: src/Admin/SettingsPage.php:266
 msgid "Send this email"
 msgstr "Enviar este correo electrónico"
 
 #. translators: %s: order status name, e.g. Completed.
-#: src/Admin/SettingsPage.php:260
+#: src/Admin/SettingsPage.php:273
 #, php-format
 msgid "Order reaches %s"
 msgstr "El pedido llega a %s"
 
 #. translators: %d: number of days.
-#: src/Admin/SettingsPage.php:262
+#: src/Admin/SettingsPage.php:275
 #, php-format
 msgid "wait %d day"
 msgid_plural "wait %d days"
 msgstr[0] "espera %d día"
 msgstr[1] "espera %d días"
 
-#: src/Admin/SettingsPage.php:264
+#: src/Admin/SettingsPage.php:277
 msgid "next daily run"
 msgstr "próxima ejecución diaria"
 
-#: src/Admin/SettingsPage.php:268 src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:281 src/Admin/SettingsPage.php:287
 msgid "day"
 msgid_plural "days"
 msgstr[0] "día"
 msgstr[1] "días"
 
-#: src/Admin/SettingsPage.php:268
+#: src/Admin/SettingsPage.php:281
 msgid "days"
 msgstr "días"
 
-#: src/Admin/SettingsPage.php:269 src/Admin/SettingsPage.php:274
+#: src/Admin/SettingsPage.php:282 src/Admin/SettingsPage.php:287
 msgid "soon"
 msgstr "pronto"
 
-#: src/Admin/SettingsPage.php:277
+#: src/Admin/SettingsPage.php:290
 msgid "Email sent"
 msgstr "Correo electrónico enviado"
 
-#: src/Admin/SettingsPage.php:284
+#: src/Admin/SettingsPage.php:297
 msgid "Trigger status"
 msgstr "Estado de activación"
 
-#: src/Admin/SettingsPage.php:295
+#: src/Admin/SettingsPage.php:308
 msgid "The email is scheduled once an order reaches this status."
 msgstr ""
 "El correo electrónico se programa una vez que un pedido alcanza este estado."
 
-#: src/Admin/SettingsPage.php:300
+#: src/Admin/SettingsPage.php:313
 msgid "Delay (days)"
 msgstr "Retraso (días)"
 
-#: src/Admin/SettingsPage.php:309
+#: src/Admin/SettingsPage.php:322
 msgid "days after the order reaches the status above"
 msgstr "días después de que el pedido alcance el estado anterior"
 
-#: src/Admin/SettingsPage.php:310
+#: src/Admin/SettingsPage.php:323
 msgid "Use 0 to send on the next daily run."
 msgstr "Utilice 0 para enviar en la siguiente ejecución diaria."
 
-#: src/Admin/SettingsPage.php:315
+#: src/Admin/SettingsPage.php:328
 msgid "Subject"
 msgstr "Asunto"
 
-#: src/Admin/SettingsPage.php:322
+#: src/Admin/SettingsPage.php:335
 msgid ""
 "The inbox subject line. Tokens above work here too, a name in the subject "
 "lifts open rates."
@@ -302,7 +301,7 @@ msgstr ""
 "La línea de asunto de la bandeja de entrada. Los tokens anteriores también "
 "funcionan aquí, un nombre en el tema aumenta las tasas de apertura."
 
-#: src/Admin/SettingsPage.php:323 src/Admin/SettingsPage.php:335
+#: src/Admin/SettingsPage.php:336 src/Admin/SettingsPage.php:348
 msgid ""
 "Leave blank to use the wording shown in grey, which is translated into your "
 "store language."
@@ -310,17 +309,17 @@ msgstr ""
 "Déjalo en blanco para usar el texto mostrado en gris, que se traduce al "
 "idioma de tu tienda."
 
-#: src/Admin/SettingsPage.php:328
+#: src/Admin/SettingsPage.php:341
 msgid "Body"
 msgstr "Cuerpo"
 
-#: src/Admin/SettingsPage.php:334
+#: src/Admin/SettingsPage.php:347
 msgid "Plain text. Tokens above are replaced when the email is sent."
 msgstr ""
 "Texto plano. Los tokens anteriores se reemplazan cuando se envía el correo "
 "electrónico."
 
-#: src/Admin/SettingsPage.php:420
+#: src/Admin/SettingsPage.php:433
 msgid "Completed"
 msgstr "Terminado"
 
@@ -380,14 +379,22 @@ msgstr "¿Qué tal lo hicimos, {customer}?"
 msgid ""
 "Hi {customer},\n"
 "\n"
-"You received order {order} a little while ago. Would you take a moment to leave a review? It helps us a lot and helps other shoppers too.\n"
+"You received order {order} a little while ago. Would you take a moment to "
+"leave a review? It helps us a lot and helps other shoppers too.\n"
 "\n"
 "Thank you,\n"
 "{site}"
 msgstr ""
 "Hola {customer}:\n"
 "\n"
-"Recibiste el pedido {order} hace poco. ¿Podrías dedicar un momento a dejar una reseña? Nos ayuda mucho y también ayuda a otros compradores.\n"
+"Recibiste el pedido {order} hace poco. ¿Podrías dedicar un momento a dejar "
+"una reseña? Nos ayuda mucho y también ayuda a otros compradores.\n"
 "\n"
 "Gracias,\n"
 "{site}"
+
+#, php-format
+#~ msgid "Reply-to address for these emails. Left blank, they send from %s."
+#~ msgstr ""
+#~ "Dirección de respuesta para estos correos electrónicos. Si se deja en "
+#~ "blanco, envían desde %s."
