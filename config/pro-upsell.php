@@ -21,8 +21,8 @@ return [
     ],
     'features'   => [
         [
-            'en' => ['title' => 'Branded HTML emails', 'desc' => 'Wrap Sekvo messages in an HTML template with a heading, intro text, footer and accent colour.'],
-            'pl' => ['title' => 'Markowe e-maile HTML', 'desc' => 'Owijaj wiadomości Sekvo w szablon HTML z nagłówkiem, intro, stopką i kolorem akcentu.'],
+            'en' => ['title' => 'Branded HTML emails', 'desc' => 'Wrap Sekvo messages in a responsive HTML template with your accent colour and logo; web addresses in the text become links.'],
+            'pl' => ['title' => 'Markowe e-maile HTML', 'desc' => 'Owijaj wiadomości Sekvo w responsywny szablon HTML z kolorem akcentu i logo; adresy w treści stają się linkami.'],
         ],
         [
             'en' => ['title' => 'Custom post-purchase sequences', 'desc' => 'Build up to eight post-purchase email steps with their own status, delay, subject and body on WooCommerce > Sekvo Sequence.'],
@@ -41,8 +41,8 @@ return [
             'pl' => ['title' => 'Harmonogram godzin wysyłki', 'desc' => 'Wysyłka o wybranej godzinie lub w wybrane dni tygodnia w strefie czasowej sklepu.'],
         ],
         [
-            'en' => ['title' => 'Open and click reporting', 'desc' => 'Track aggregate opens and link clicks per sequence step on WooCommerce > Sekvo Reports.'],
-            'pl' => ['title' => 'Raporty otwarć i kliknięć', 'desc' => 'Zliczaj otwarcia i kliknięcia per krok follow-up na WooCommerce > Sekvo Reports.'],
+            'en' => ['title' => 'Open and click reporting', 'desc' => 'Count opens (HTML emails) and link clicks per sequence step on WooCommerce > Sekvo Reports.'],
+            'pl' => ['title' => 'Raporty otwarć i kliknięć', 'desc' => 'Zliczaj otwarcia (w e-mailach HTML) i kliknięcia w linki dla każdego kroku sekwencji na stronie WooCommerce > Sekvo Reports.'],
         ],
     ],
 ];
