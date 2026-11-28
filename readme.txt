@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Sekvo does not connect to any external services. It has no API keys, sends no da
 Sekvo is fully translatable and ships the `sekvo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.8 =
+* The Sekvo Pro notice on the settings screen now describes the branded HTML emails as they are (accent colour, logo, clickable links) and says opens are counted in HTML emails.
 
 = 1.1.7 =
 * Fix: the From email field was described as a reply-to address, but it sets the sender. The help text now says so.
