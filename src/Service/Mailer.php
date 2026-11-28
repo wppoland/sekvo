@@ -141,10 +141,10 @@ final class Mailer
         $email = sanitize_email((string) ($all['from_email'] ?? ''));
 
         if ('' === $name) {
-            $name = wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES);
+            $name = self::defaultFromName();
         }
         if ('' === $email || ! is_email($email)) {
-            $email = (string) get_option('admin_email');
+            $email = self::defaultFromEmail();
         }
 
         if ('' === $email || ! is_email($email)) {
@@ -152,6 +152,22 @@ final class Mailer
         }
 
         return [ sprintf('From: %s <%s>', $name, $email) ];
+    }
+
+    /** The sender name WooCommerce uses for its own emails. */
+    public static function defaultFromName(): string
+    {
+        $name = trim((string) get_option('woocommerce_email_from_name', ''));
+
+        return '' !== $name ? wp_specialchars_decode($name, ENT_QUOTES) : wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES);
+    }
+
+    /** The sender address WooCommerce uses for its own emails. */
+    public static function defaultFromEmail(): string
+    {
+        $email = sanitize_email((string) get_option('woocommerce_email_from_address', ''));
+
+        return is_email($email) ? $email : (string) get_option('admin_email', '');
     }
 
     /**
