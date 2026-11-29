@@ -22,7 +22,7 @@ return [
     'features'   => [
         [
             'en' => ['title' => 'Branded HTML emails', 'desc' => 'Wrap Sekvo messages in a responsive HTML template with your accent colour and logo; web addresses in the text become links.'],
-            'pl' => ['title' => 'Markowe e-maile HTML', 'desc' => 'Owijaj wiadomości Sekvo w responsywny szablon HTML z kolorem akcentu i logo; adresy w treści stają się linkami.'],
+            'pl' => ['title' => 'Markowe e-maile HTML', 'desc' => 'Wiadomości Sekvo w responsywnym szablonie HTML z kolorem akcentu i logo; adresy w treści stają się linkami.'],
         ],
         [
             'en' => ['title' => 'Custom post-purchase sequences', 'desc' => 'Build up to eight post-purchase email steps with their own status, delay, subject and body on WooCommerce > Sekvo Sequence.'],
@@ -30,11 +30,11 @@ return [
         ],
         [
             'en' => ['title' => 'Coupon blocks', 'desc' => 'Create single-use WooCommerce coupons per order. Use the {coupon} placeholder or auto-append the offer to every email.'],
-            'pl' => ['title' => 'Bloki kuponów', 'desc' => 'Twórz jednorazowe kupony WooCommerce per zamówienie. Użyj placeholdera {coupon} lub auto-dopisz ofertę w każdym e-mailu.'],
+            'pl' => ['title' => 'Bloki kuponów', 'desc' => 'Jednorazowy kupon WooCommerce do każdego zamówienia. Użyj zmiennej {coupon} albo dopisuj ofertę automatycznie w każdym e-mailu.'],
         ],
         [
             'en' => ['title' => 'Send reporting', 'desc' => 'Track how many follow-ups were sent per sequence step on WooCommerce > Sekvo Reports.'],
-            'pl' => ['title' => 'Raporty wysyłek', 'desc' => 'Śledź liczbę wysłanych follow-upów per krok sekwencji na WooCommerce > Sekvo Reports.'],
+            'pl' => ['title' => 'Raporty wysyłek', 'desc' => 'Śledź liczbę wysłanych wiadomości na każdym kroku sekwencji na stronie WooCommerce > Sekvo Reports.'],
         ],
         [
             'en' => ['title' => 'Send-time scheduling', 'desc' => 'Send at a chosen store-timezone hour or on chosen weekdays via WooCommerce > Sekvo Schedule.'],
