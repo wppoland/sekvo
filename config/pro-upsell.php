@@ -15,10 +15,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'Branded HTML, custom sequences, coupons, reporting, scheduling and open/click tracking are available today.',
-        'pl' => 'Markowe HTML, własne sekwencje, kupony, raporty, harmonogram i śledzenie otwarć/kliknięć są już dostępne.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Branded HTML emails', 'desc' => 'Wrap Sekvo messages in a responsive HTML template with your accent colour and logo; web addresses in the text become links.'],
