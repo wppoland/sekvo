@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.2
+Stable tag: 1.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,34 @@ Only orders placed after the plugin started running on your site are followed up
 
 Developers can extend the sequence through the `followup/sequence_steps` filter. Each custom step can provide its own trigger status, delay, subject and body while reusing Followup's send-once scheduler.
 
-The plugin is not on the WordPress.org directory yet. Source code and issue tracker live at [github.com/wppoland/plogins-followup](https://github.com/wppoland/plogins-followup).
+The plugin is not on the WordPress.org directory yet. Source code and issue tracker live at [github.com/wppoland/sekvo](https://github.com/wppoland/sekvo).
+
+== Sekvo Pro ==
+
+Sekvo Pro is a separate paid plugin that extends Sekvo.
+
+Included in Sekvo:
+
+* Two email types
+* Per-type control
+* Template placeholders
+* Trigger status
+* Daily background task
+
+Sekvo Pro adds:
+
+* Branded HTML emails
+* Custom post-purchase sequences
+* Coupon blocks
+* Send reporting
+* Send-time scheduling
+* Open and click reporting
+
+The free edition is not a trial and its features stay available without a time limit.
+
+* **Sekvo Pro** - [plogins.com/sekvo-pro/](https://plogins.com/sekvo-pro/)
+* **Compare editions and pricing** - [plogins.com/sekvo-pro/pricing/](https://plogins.com/sekvo-pro/pricing/)
+* **PRO documentation** - [plogins.com/sekvo-pro/docs/](https://plogins.com/sekvo-pro/docs/)
 
 == Installation ==
 
@@ -40,10 +67,10 @@ The plugin is not on the WordPress.org directory yet. Source code and issue trac
 
 = Documentation and links =
 
-* **Documentation**: [plogins.com/plogins-followup/docs/](https://plogins.com/plogins-followup/docs/)
-* **Plugin page**: [plogins.com/plogins-followup/](https://plogins.com/plogins-followup/)
-* **Source code**: [github.com/wppoland/plogins-followup](https://github.com/wppoland/plogins-followup)
-* **Bug reports and feature requests**: [github.com/wppoland/plogins-followup/issues](https://github.com/wppoland/plogins-followup/issues)
+* **Documentation**: [plogins.com/sekvo/docs/](https://plogins.com/sekvo/docs/)
+* **Plugin page**: [plogins.com/sekvo/](https://plogins.com/sekvo/)
+* **Source code**: [github.com/wppoland/sekvo](https://github.com/wppoland/sekvo)
+* **Bug reports and feature requests**: [github.com/wppoland/sekvo/issues](https://github.com/wppoland/sekvo/issues)
 
 
 = Does it require WooCommerce? =
@@ -93,7 +120,7 @@ Yes. This plugin is compatible with WordPress Multisite. Network activate it or 
 
 == Screenshots ==
 
-1. The Follow-ups settings screen: enable each email type and edit its trigger status, delay and templates.
+1. Settings under WooCommerce > Follow-ups: the sender and the thank-you email with its trigger and delay.
 
 == External Services ==
 
@@ -104,6 +131,34 @@ Sekvo does not connect to any external services. It has no API keys, sends no da
 Sekvo is fully translatable and ships the `sekvo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.11 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
+
+= 1.1.10 =
+* PRO notice on the settings screen: plainer wording and plain quotes in the feature cards.
+
+= 1.1.9 =
+* Translations: German, Spanish and Polish catalogues now carry the new sender address help string.
+
+= 1.1.8 =
+* The Sekvo Pro notice on the settings screen now describes the branded HTML emails as they are (accent colour, logo, clickable links) and says opens are counted in HTML emails.
+
+= 1.1.7 =
+* Fix: the From email field was described as a reply-to address, but it sets the sender. The help text now says so.
+* Left blank, the sender name and address now come from WooCommerce > Settings > Emails, like the shop's other emails, instead of the site admin address.
+
+= 1.1.6 =
+* Plugins list shows a shortcut to the settings screen.
+
+= 1.1.5 =
+* Fixed: on shops that store orders as posts, follow-up emails could go out weeks late, because each run re-read orders that had already been mailed.
+
+= 1.1.4 =
+* Fixed: deleting the plugin on a multisite network now removes its settings from every site, not only the main one.
+
+= 1.1.3 =
+* Links point at the new plogins.com address and the renamed GitHub repository.
 
 = 1.1.2 =
 * The upgrade notice's "Coming soon" and "Get notified" labels are English source strings for every language; Polish sites used to get their own Polish source text, which translators in other languages then saw untranslated.

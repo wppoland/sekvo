@@ -6,6 +6,7 @@ namespace Followup\Admin;
 
 use Followup\Contract\HasHooks;
 use Followup\FollowupTypes;
+use Followup\Service\Mailer;
 use Followup\Service\Scheduler;
 use Followup\Service\Texts;
 use Followup\Settings;
@@ -38,9 +39,21 @@ final class SettingsPage implements HasHooks
     public function registerHooks(): void
     {
         add_action('admin_menu', [$this, 'addMenuPage']);
+        add_filter('plugin_action_links_' . plugin_basename(\Followup\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->proUpsell()->registerHooks();
+    }
+
+    /**
+     * @param array<int|string, string> $links
+     * @return array<int|string, string>
+     */
+    public function actionLinks(array $links): array
+    {
+        array_unshift($links, sprintf('<a href="%s">%s</a>', esc_url(admin_url('admin.php?page=' . self::PAGE)), esc_html__('Follow-ups', 'sekvo')));
+
+        return $links;
     }
 
     public function addMenuPage(): void
@@ -112,8 +125,8 @@ final class SettingsPage implements HasHooks
         $anyOn    = $this->anyEnabled($settings, $types);
 
         // Concrete fall-backs so "leave blank" shows what it actually resolves to.
-        $defaultName  = (string) get_bloginfo('name');
-        $defaultEmail = (string) get_option('admin_email', '');
+        $defaultName  = Mailer::defaultFromName();
+        $defaultEmail = Mailer::defaultFromEmail();
 
         // The cut-off the sender will not reach back past. Absent until the
         // plugin is activated or the first daily run seeds it.
@@ -215,8 +228,8 @@ final class SettingsPage implements HasHooks
                                         value="<?php echo esc_attr((string) ($settings['from_email'] ?? '')); ?>" />
                                     <p class="description">
                                         <?php
-                                        /* translators: %s: the admin email used as the fall-back sender address. */
-                                        printf(esc_html__('Reply-to address for these emails. Left blank, they send from %s.', 'sekvo'), '<strong>' . esc_html($defaultEmail) . '</strong>');
+                                        /* translators: %s: the WooCommerce sender address used when this field is blank. */
+                                        printf(esc_html__('Sender address for these emails. Left blank, they send from %s, the address in WooCommerce > Settings > Emails.', 'sekvo'), '<strong>' . esc_html($defaultEmail) . '</strong>');
                                         ?>
                                         <?php esc_html_e('An address on your own domain delivers most reliably.', 'sekvo'); ?>
                                     </p>
