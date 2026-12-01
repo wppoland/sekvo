@@ -44,3 +44,11 @@ glotpress-import/
 # translators import from.
 /languages/*.po
 /languages/*.mo
+
+# Session notes and agent config never ship.
+/HANDOFF.md
+/CLAUDE.md
+/AGENTS.md
+/.claude
+/.agents
+/.cursor
