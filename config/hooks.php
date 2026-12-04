@@ -14,10 +14,12 @@ declare(strict_types=1);
 
 use Followup\Admin\SettingsPage;
 use Followup\Service\Scheduler;
+use Followup\Service\Unsubscribe;
 
 defined('ABSPATH') || exit;
 
 return [
     Scheduler::class,
+    Unsubscribe::class,
     SettingsPage::class,
 ];

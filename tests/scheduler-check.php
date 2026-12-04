@@ -349,6 +349,7 @@ namespace {
     require_once FOLLOWUP_DIR . 'src/Service/Mailer.php';
     require_once FOLLOWUP_DIR . 'src/Service/SequenceSteps.php';
     require_once FOLLOWUP_DIR . 'src/Service/Scheduler.php';
+    require_once FOLLOWUP_DIR . 'src/Service/Unsubscribe.php';
 
     $failures = 0;
 
@@ -673,6 +674,27 @@ namespace {
     $GLOBALS['test_orders'] = $orders;
     $scheduler->run();
     check('at most 200 emails per type per run', count($GLOBALS['test_mail']) === 400);
+
+    echo "an unsubscribed customer\n";
+    // A full page of opted-out orders in front of the queue: they leave it for good
+    // (meta written, never mailed), and the orders behind them still go out.
+    $scheduler = reset_world(['followup_install_floor' => (string) ($now - (100 * $day))]);
+    $GLOBALS['test_options'][ Followup\Service\Unsubscribe::OPTION ] = [Followup\Service\Unsubscribe::hash(' Gone@Example.test ') => $now];
+    $orders = [];
+    for ($i = 0; $i < 250; $i++) {
+        $orders[] = new WC_Order(11000 + $i, 'completed', $now - (30 * $day) - 1000 + $i, $now - (30 * $day) - 1000 + $i, 'gone@example.test');
+    }
+    for ($i = 0; $i < 60; $i++) {
+        $orders[] = new WC_Order(12000 + $i, 'completed', $now - (30 * $day) + $i, $now - (30 * $day) + $i, 'stays@example.test');
+    }
+    $GLOBALS['test_orders'] = $orders;
+    $scheduler->run();
+    check('an unsubscribed address gets nothing', 0 === $mailedTo('gone@example.test'));
+    check('the orders behind them still go out', $mailedTo('stays@example.test') === 120);
+    check('an unsubscribed order is closed, not retried', 'unsubscribed' === $orders[0]->get_meta('_followup_sent_thank_you'));
+    $GLOBALS['test_mail'] = [];
+    $scheduler->run();
+    check('and a second run mails nobody', [] === $GLOBALS['test_mail']);
 
     if ($failures > 0) {
         echo "\nscheduler-check: FAIL ({$failures})\n";

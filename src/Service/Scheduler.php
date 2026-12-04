@@ -107,6 +107,9 @@ final class Scheduler implements HasHooks
     /** Meta value written on the one retry a crashed send gets. */
     private const CLAIM_GAVE_UP = 'failed';
 
+    /** Meta value for an order whose customer unsubscribed: done, never sent. */
+    private const CLAIM_UNSUBSCRIBED = 'unsubscribed';
+
     public function __construct(
         private readonly SequenceSteps $sequenceSteps,
         private readonly Mailer $mailer,
@@ -290,7 +293,8 @@ final class Scheduler implements HasHooks
             ]));
 
             $read     += count($page);
-            $delivered = $this->deliver($page, $step, $metaKey);
+            $left      = 0;
+            $delivered = $this->deliver($page, $step, $metaKey, $left);
             $sent     += $delivered;
 
             if (count($page) === $limit) {
@@ -299,7 +303,7 @@ final class Scheduler implements HasHooks
                 // sent leaves this query, since it now has the meta key, and an
                 // order that could not be sent stays. So what is still in front
                 // of the next page is exactly what this page could not send.
-                $offset += count($page) - $delivered;
+                $offset += count($page) - $delivered - $left;
                 continue;
             }
 
@@ -323,9 +327,10 @@ final class Scheduler implements HasHooks
      * @param array<int, \WC_Order> $orders  Candidates, oldest first.
      * @param array{id: string, enabled: bool, status: string, delay: int, subject: string, body: string} $step
      * @param string $metaKey Per-order meta key recording this step's send.
+     * @param int    $left    Increased by each order that left the queue without a send (unsubscribed).
      * @return int Emails sent.
      */
-    private function deliver(array $orders, array $step, string $metaKey): int
+    private function deliver(array $orders, array $step, string $metaKey, int &$left = 0): int
     {
         $sent = 0;
         foreach ($orders as $order) {
@@ -340,6 +345,14 @@ final class Scheduler implements HasHooks
             // with: it was sent, or it was retried once and still did not
             // finish.
             if ('' !== $claim && self::CLAIM_PENDING !== $claim) {
+                continue;
+            }
+
+            // The customer unsubscribed: this step is finished for the order, not retried.
+            if (Unsubscribe::isOptedOut((string) $order->get_billing_email())) {
+                $order->update_meta_data($metaKey, self::CLAIM_UNSUBSCRIBED);
+                $order->save_meta_data();
+                ++$left;
                 continue;
             }
 

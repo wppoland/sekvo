@@ -25,6 +25,7 @@ function followup_uninstall_site(): void
     delete_option('followup_install_floor');
     delete_option('followup_reactivated_at');
     delete_option('followup_scan_offset');
+    delete_option('followup_unsubscribed');
 }
 
 // Options are per site, so a network uninstall has to visit every site.
