@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.13
+Stable tag: 1.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,7 +128,7 @@ Yes. This plugin is compatible with WordPress Multisite. Network activate it or 
 
 == External Services ==
 
-Sekvo does not connect to any external services. It has no API keys, sends no data off-site, and loads nothing from a remote URL or CDN. Everything runs on your own WordPress install: settings are stored in the `followup_settings`, `followup_db_version`, `followup_install_floor`, `followup_reactivated_at` and `followup_scan_offset` options, and each follow-up is recorded as `_followup_sent_{type}` order meta, first as a claim while it is being sent and then as the date it went out. Emails go out through your site's own `wp_mail()` using your WooCommerce store sender, so they travel by whatever mail setup you already have.
+Sekvo does not connect to any external services. It has no API keys, sends no data off-site, and loads nothing from a remote URL or CDN. Everything runs on your own WordPress install: settings are stored in the `followup_settings`, `followup_db_version`, `followup_install_floor`, `followup_reactivated_at` and `followup_scan_offset` options, the `followup_unsubscribed` option (SHA-256 hashes of unsubscribed addresses with the time they unsubscribed; the address itself is not stored), and each follow-up is recorded as `_followup_sent_{type}` order meta, first as a claim while it is being sent and then as the date it went out. Emails go out through your site's own `wp_mail()` using your WooCommerce store sender, so they travel by whatever mail setup you already have.
 
 == Translations ==
 
@@ -141,6 +141,10 @@ Sekvo stores which follow-up emails each order has received and a hashed list of
 Full details: [plogins.com/sekvo/privacy/](https://plogins.com/sekvo/privacy/)
 
 == Changelog ==
+
+= 1.1.14 =
+* Fixed: deleting the plugin now also removes the follow-up send flags it saved on orders.
+* Fixed: the External Services section now lists the unsubscribe list.
 
 = 1.1.13 =
 * The German, Spanish and Polish catalogues list the unsubscribe strings from 1.1.12 (untranslated until translated on translate.wordpress.org).

@@ -3,7 +3,8 @@
  * Uninstall cleanup for Followup.
  *
  * Runs when the plugin is deleted from wp-admin. Removes the options Followup
- * creates. There is no per-post or per-user data to remove.
+ * creates and the `_followup_sent_*` flags it wrote on orders. Order content itself
+ * is never touched.
  *
  * @package Followup
  */
@@ -26,6 +27,15 @@ function followup_uninstall_site(): void
     delete_option('followup_reactivated_at');
     delete_option('followup_scan_offset');
     delete_option('followup_unsubscribed');
+
+    // Send flags on orders, in both order stores (classic posts and HPOS).
+    global $wpdb;
+    $like = $wpdb->esc_like('_followup_sent_') . '%';
+    $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $like)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+    $hpos = $wpdb->prefix . 'wc_orders_meta';
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $hpos)) === $hpos) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $wpdb->query($wpdb->prepare("DELETE FROM {$hpos} WHERE meta_key LIKE %s", $like)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+    }
 }
 
 // Options are per site, so a network uninstall has to visit every site.
