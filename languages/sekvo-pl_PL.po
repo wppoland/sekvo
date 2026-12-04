@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Followup - Order Follow-Up Emails for WooCommerce 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sekvo\n"
-"POT-Creation-Date: 2026-12-04T07:06:11+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:39:14+00:00\n"
 "PO-Revision-Date: 2026-06-15 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -430,6 +430,12 @@ msgstr ""
 
 #: src/Service/Unsubscribe.php:162
 msgid "Sekvo keeps a hash of this address so follow-up emails stay stopped."
+msgstr ""
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/SettingsPage.php:468
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
 msgstr ""
 
 #, php-format
