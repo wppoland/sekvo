@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.11
+Stable tag: 1.1.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,10 @@ The free edition is not a trial and its features stay available without a time l
 3. Go to WooCommerce -> Follow-ups to enable email types and edit the templates.
 
 == Frequently Asked Questions ==
+
+= Can a customer stop the emails? =
+
+Yes. Every follow-up ends with an unsubscribe link, and mail apps that support one-click unsubscribe show their own button. After that the address gets no more follow-ups from your shop.
 
 = Documentation and links =
 
@@ -131,6 +135,10 @@ Sekvo does not connect to any external services. It has no API keys, sends no da
 Sekvo is fully translatable and ships the `sekvo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.12 =
+* Every follow-up email ends with an unsubscribe link and carries a one-click List-Unsubscribe header. Opening the link shows a button, so mail scanners cannot unsubscribe anyone. An unsubscribed address gets no further follow-ups, and its orders leave the send queue.
+* Only a hash of the unsubscribed address is stored. The WordPress personal data export lists it; erasure keeps it, so the emails stay stopped.
 
 = 1.1.11 =
 * Removed an unused field from the PRO notice config that still carried old release wording.

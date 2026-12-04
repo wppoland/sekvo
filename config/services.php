@@ -14,6 +14,7 @@ use Followup\Migrator;
 use Followup\Service\Mailer;
 use Followup\Service\Scheduler;
 use Followup\Service\SequenceSteps;
+use Followup\Service\Unsubscribe;
 use Followup\Settings;
 
 defined('ABSPATH') || exit;
@@ -35,6 +36,8 @@ return static function (Container $c): void {
         $c->get(SequenceSteps::class),
         $c->get(Mailer::class),
     ));
+
+    $c->singleton(Unsubscribe::class, static fn (): Unsubscribe => new Unsubscribe());
 
     if (is_admin()) {
         $c->singleton(SettingsPage::class, static fn (Container $c): SettingsPage => new SettingsPage(
