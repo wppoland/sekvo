@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Followup - Order Follow-Up Emails for WooCommerce 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sekvo\n"
-"POT-Creation-Date: 2026-11-28T19:39:30+00:00\n"
+"POT-Creation-Date: 2026-12-04T07:06:11+00:00\n"
 "PO-Revision-Date: 2026-06-17T15:07:34+00:00\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: German <de@li.org>\n"
@@ -17,17 +17,17 @@ msgstr ""
 "X-Generator: WP-CLI 2.11.0\n"
 
 #. Plugin Name of the plugin
-#: sekvo.php
+#: sekvo.php:3
 msgid "Sekvo - Follow-Up Emails for WooCommerce"
 msgstr "Sekvo - Folge-E-Mails für WooCommerce"
 
 #. Plugin URI of the plugin
-#: sekvo.php
+#: sekvo.php:4
 msgid "https://plogins.com/sekvo/"
 msgstr "https://plogins.com/sekvo/"
 
 #. Description of the plugin
-#: sekvo.php
+#: sekvo.php:5
 msgid ""
 "Send automated post-purchase emails to WooCommerce customers: thank-you and "
 "review requests, a set number of days after an order."
@@ -37,12 +37,12 @@ msgstr ""
 "einer Bestellung."
 
 #. Author of the plugin
-#: sekvo.php
+#: sekvo.php:10
 msgid "WPPoland.com"
 msgstr "WPPoland.com"
 
 #. Author URI of the plugin
-#: sekvo.php
+#: sekvo.php:11
 msgid "https://wppoland.com"
 msgstr "https://wppoland.com"
 
@@ -394,6 +394,46 @@ msgstr ""
 "\n"
 "Danke\n"
 "{site}"
+
+#. translators: %s: unsubscribe link.
+#: src/Service/Unsubscribe.php:72
+#, php-format
+msgid "Do not want these emails? Unsubscribe here: %s"
+msgstr ""
+
+#: src/Service/Unsubscribe.php:93
+msgid "This unsubscribe link is not valid."
+msgstr ""
+
+#: src/Service/Unsubscribe.php:101
+msgid ""
+"You are unsubscribed. You will not get follow-up emails from this shop again."
+msgstr ""
+
+#: src/Service/Unsubscribe.php:101 src/Service/Unsubscribe.php:146
+msgid "Unsubscribed"
+msgstr ""
+
+#: src/Service/Unsubscribe.php:106
+msgid ""
+"Stop follow-up emails from this shop (thank-you notes, review requests)?"
+msgstr ""
+
+#: src/Service/Unsubscribe.php:108 src/Service/Unsubscribe.php:110
+msgid "Unsubscribe"
+msgstr ""
+
+#: src/Service/Unsubscribe.php:119 src/Service/Unsubscribe.php:130
+msgid "Sekvo follow-up emails"
+msgstr ""
+
+#: src/Service/Unsubscribe.php:144 src/Service/Unsubscribe.php:146
+msgid "Follow-up emails"
+msgstr ""
+
+#: src/Service/Unsubscribe.php:162
+msgid "Sekvo keeps a hash of this address so follow-up emails stay stopped."
+msgstr ""
 
 #, php-format
 #~ msgid "Reply-to address for these emails. Left blank, they send from %s."

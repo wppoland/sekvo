@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,6 +135,9 @@ Sekvo does not connect to any external services. It has no API keys, sends no da
 Sekvo is fully translatable and ships the `sekvo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.13 =
+* The German, Spanish and Polish catalogues list the unsubscribe strings from 1.1.12 (untranslated until translated on translate.wordpress.org).
 
 = 1.1.12 =
 * Every follow-up email ends with an unsubscribe link and carries a one-click List-Unsubscribe header. Opening the link shows a button, so mail scanners cannot unsubscribe anyone. An unsubscribed address gets no further follow-ups, and its orders leave the send queue.
