@@ -134,6 +134,12 @@ Sekvo does not connect to any external services. It has no API keys, sends no da
 
 Sekvo is fully translatable and ships the `sekvo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Sekvo stores which follow-up emails each order has received and a hashed list of unsubscribed email addresses in your WordPress database, and sends its emails to the order's billing address through your site's own mail setup; it sends no data to external services.
+
+Full details: [plogins.com/sekvo/privacy/](https://plogins.com/sekvo/privacy/)
+
 == Changelog ==
 
 = 1.1.13 =

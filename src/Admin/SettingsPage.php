@@ -41,6 +41,7 @@ final class SettingsPage implements HasHooks
         add_action('admin_menu', [$this, 'addMenuPage']);
         add_filter('plugin_action_links_' . plugin_basename(\Followup\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
+        add_action('admin_init', [$this, 'addPrivacyPolicyContent']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->proUpsell()->registerHooks();
     }
@@ -449,5 +450,24 @@ final class SettingsPage implements HasHooks
         }
 
         return false;
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Sekvo - Follow-Up Emails for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'sekvo'),
+                '<a href="https://plogins.com/sekvo/privacy/">plogins.com/sekvo/privacy/</a>',
+            ))),
+        );
     }
 }

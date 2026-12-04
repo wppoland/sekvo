@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T07:06:11+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:39:14+00:00\n"
 "Project-Id-Version: Sekvo - Follow-Up Emails for WooCommerce 1.1.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sekvo\n"
 "X-Domain: sekvo\n"
@@ -353,4 +353,10 @@ msgstr ""
 
 #: src/Service/Unsubscribe.php:162
 msgid "Sekvo keeps a hash of this address so follow-up emails stay stopped."
+msgstr ""
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/SettingsPage.php:468
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
 msgstr ""
