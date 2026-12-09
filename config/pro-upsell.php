@@ -17,8 +17,8 @@ return [
     'currency'   => 'EUR',
     'features'   => [
         [
-            'en' => ['title' => 'Branded HTML emails', 'desc' => 'Wrap Sekvo messages in a responsive HTML template with your accent colour and logo; web addresses in the text become links.'],
-            'pl' => ['title' => 'Markowe e-maile HTML', 'desc' => 'Wiadomości Sekvo w responsywnym szablonie HTML z kolorem akcentu i logo; adresy w treści stają się linkami.'],
+            'en' => ['title' => 'Branded HTML emails', 'desc' => 'Wrap Sekvo messages in a responsive HTML template: accent-colour header band with your logo or site name, your follow-up body as paragraphs (web addresses become links) and a fixed copyright footer.'],
+            'pl' => ['title' => 'Markowe e-maile HTML', 'desc' => 'Wiadomości Sekvo w responsywnym szablonie HTML: kolor akcentu i opcjonalne logo w nagłówku, treść z szablonu follow-up (adresy w tekście stają się linkami), stała stopka z copyright.'],
         ],
         [
             'en' => ['title' => 'Custom post-purchase sequences', 'desc' => 'Build up to eight post-purchase email steps with their own status, delay, subject and body on WooCommerce > Sekvo Sequence.'],
