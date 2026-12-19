@@ -30,6 +30,8 @@ Developers can extend the sequence through the `followup/sequence_steps` filter.
 
 The plugin is not on the WordPress.org directory yet. Source code and issue tracker live at [github.com/wppoland/sekvo](https://github.com/wppoland/sekvo).
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Sekvo Pro ==
 
 Sekvo Pro is a separate paid plugin that extends Sekvo.
